@@ -1,0 +1,81 @@
+/* Desktop layout tokens: optimized for the 1440 × 900 default viewport. */
+.window-drag {
+  width: 240px;
+}
+
+.sidebar {
+  width: 240px;
+}
+
+.sidebar,
+.window-drag {
+  transition: width 220ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.sidebar-collapsed .sidebar,
+.sidebar-collapsed .window-drag {
+  width: 76px;
+}
+
+.workspace {
+  min-width: 0;
+}
+
+.page {
+  max-width: none;
+  margin: 0;
+  padding: 0 32px 32px;
+}
+
+.page.narrow {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.page-header {
+  height: 64px;
+  margin: 0;
+  flex: none;
+}
+
+.assistant-head {
+  height: 64px;
+  padding: 0 32px;
+}
+
+.hero-card {
+  border-radius: 24px;
+}
+
+.panel,
+.metric-card,
+.file-card,
+.rule-card,
+.duplicate-card,
+.activity-list,
+.settings-section .setting-row:nth-child(2),
+.settings-section .setting-row:last-child,
+.settings-section .setting-row:only-of-type {
+  border-radius: 16px;
+}
+
+.duplicate-summary,
+.command-panel {
+  border-radius: 20px;
+}
+
+@media (max-width: 1100px) {
+  .page {
+    padding: 0 32px 32px;
+  }
+
+  .sidebar,
+  .window-drag {
+    width: 240px;
+  }
+
+  .sidebar-collapsed .sidebar,
+  .sidebar-collapsed .window-drag {
+    width: 76px;
+  }
+}
