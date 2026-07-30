@@ -2,6 +2,58 @@
 // This file is the single source of truth for theme, type, spacing and elevation.
 
 :root {
+  // Canonical LocalFlow theme tokens shared by scan pages.
+  --lf-bg-page: #f5f7fb;
+  --lf-bg-sidebar: #fafbfe;
+  --lf-bg-card: #ffffff;
+  --lf-primary: #5b6cf9;
+  --lf-primary-hover: #4d5de5;
+  --lf-primary-soft: #eef0ff;
+  --lf-text-primary: #1d2433;
+  --lf-text-secondary: #687083;
+  --lf-text-tertiary: #98a0b2;
+  --lf-border: #e5e9f1;
+  --lf-divider: #eef1f5;
+  --lf-success: #22a06b;
+  --lf-danger: #d64545;
+  --lf-danger-soft: #fff0f0;
+  --lf-chart-1: #3346f8;
+  --lf-chart-2: #6f9af8;
+  --lf-chart-3: #9a7de8;
+  --lf-chart-4: #f4b44d;
+  --lf-chart-5: #aeb6c7;
+  --lf-radius-control: 10px;
+  --lf-radius-button: 10px;
+  --lf-radius-card: 16px;
+  --lf-radius-large-card: 18px;
+  --lf-shadow-card: 0 4px 16px rgba(30, 42, 70, .04);
+  --lf-font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+
+  // Compatibility aliases used by existing scan components.
+  --lf-color-bg-app: var(--lf-bg-page);
+  --lf-color-bg-sidebar: var(--lf-bg-sidebar);
+  --lf-color-bg-card: var(--lf-bg-card);
+  --lf-color-bg-muted: #f3f5f9;
+  --lf-color-bg-hover: #f7f8ff;
+  --lf-color-primary: var(--lf-primary);
+  --lf-color-primary-hover: var(--lf-primary-hover);
+  --lf-color-primary-active: #414fc8;
+  --lf-color-primary-soft: var(--lf-primary-soft);
+  --lf-color-text-primary: var(--lf-text-primary);
+  --lf-color-text-secondary: var(--lf-text-secondary);
+  --lf-color-text-tertiary: var(--lf-text-tertiary);
+  --lf-color-text-disabled: #b7bdca;
+  --lf-color-text-inverse: #ffffff;
+  --lf-color-border: var(--lf-border);
+  --lf-color-border-strong: #d8deea;
+  --lf-color-success: var(--lf-success);
+  --lf-color-success-soft: #eaf8f2;
+  --lf-color-warning: #d97706;
+  --lf-color-warning-soft: #fff5e6;
+  --lf-color-danger: var(--lf-danger);
+  --lf-color-danger-hover: #c43838;
+  --lf-color-danger-soft: var(--lf-danger-soft);
+
   // Brand colors
   --color-primary-50: #f3f1ff;
   --color-primary-100: #e8e4ff;
@@ -29,13 +81,14 @@
   --color-app-background: #efedea;
 
   // Typography: no UI copy should be smaller than 11px.
-  --font-family: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-family: var(--lf-font-family);
   --text-caption: 12px;
   --text-body-sm: 13px;
   --text-body: 14px;
   --text-label: 15px;
   --text-title-sm: 18px;
   --text-title: 24px;
+  --text-title-lg: 28px;
   --text-display: 32px;
   --line-tight: 1.2;
   --line-normal: 1.5;
@@ -57,12 +110,12 @@
   --space-12: 48px;
 
   // Shape and elevation
-  --radius-control: 10px;
+  --radius-control: var(--lf-radius-control);
   --radius-small: 12px;
-  --radius-card: 16px;
+  --radius-card: var(--lf-radius-card);
   --radius-panel: 20px;
   --radius-hero: 24px;
-  --shadow-soft: 0 4px 16px rgba(39, 33, 48, .05);
+  --shadow-soft: var(--lf-shadow-card);
   --shadow-card: 0 10px 28px rgba(39, 33, 48, .08);
   --shadow-float: 0 18px 48px rgba(39, 33, 48, .14);
 
@@ -176,4 +229,13 @@ body { font-family: var(--font-family); font-size: var(--text-body); color: var(
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+:root[data-reduce-motion="true"] *,
+:root[data-reduce-motion="true"] *::before,
+:root[data-reduce-motion="true"] *::after {
+  animation-duration: .01ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+  transition-duration: .01ms !important;
 }

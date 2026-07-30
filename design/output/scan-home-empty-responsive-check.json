@@ -1,0 +1,143 @@
+﻿[
+    {
+        "viewport":  {
+                         "width":  1440,
+                         "height":  900
+                     },
+        "document":  {
+                         "scrollWidth":  1440,
+                         "scrollHeight":  900,
+                         "horizontalOverflow":  false
+                     },
+        "hero":  {
+                     "x":  284,
+                     "y":  124.890625,
+                     "width":  1112,
+                     "height":  318
+                 },
+        "cards":  [
+                      {
+                          "x":  284,
+                          "y":  502.890625,
+                          "width":  360,
+                          "height":  128,
+                          "contentOverflow":  false
+                      },
+                      {
+                          "x":  660,
+                          "y":  502.890625,
+                          "width":  360,
+                          "height":  128,
+                          "contentOverflow":  false
+                      },
+                      {
+                          "x":  1036,
+                          "y":  502.890625,
+                          "width":  360,
+                          "height":  128,
+                          "contentOverflow":  false
+                      }
+                  ],
+        "recent":  {
+                       "x":  284,
+                       "y":  683.890625,
+                       "width":  1112,
+                       "height":  170
+                   },
+        "textOverflow":  false
+    },
+    {
+        "viewport":  {
+                         "width":  1200,
+                         "height":  760
+                     },
+        "document":  {
+                         "scrollWidth":  1200,
+                         "scrollHeight":  760,
+                         "horizontalOverflow":  false
+                     },
+        "hero":  {
+                     "x":  276,
+                     "y":  124.890625,
+                     "width":  879,
+                     "height":  318
+                 },
+        "cards":  [
+                      {
+                          "x":  276,
+                          "y":  502.890625,
+                          "width":  282.328125,
+                          "height":  128,
+                          "contentOverflow":  false
+                      },
+                      {
+                          "x":  574.328125,
+                          "y":  502.890625,
+                          "width":  282.328125,
+                          "height":  128,
+                          "contentOverflow":  false
+                      },
+                      {
+                          "x":  872.65625,
+                          "y":  502.890625,
+                          "width":  282.34375,
+                          "height":  128,
+                          "contentOverflow":  false
+                      }
+                  ],
+        "recent":  {
+                       "x":  276,
+                       "y":  683.890625,
+                       "width":  879,
+                       "height":  170
+                   },
+        "textOverflow":  false
+    },
+    {
+        "viewport":  {
+                         "width":  900,
+                         "height":  670
+                     },
+        "document":  {
+                         "scrollWidth":  900,
+                         "scrollHeight":  670,
+                         "horizontalOverflow":  false
+                     },
+        "hero":  {
+                     "x":  244,
+                     "y":  116.890625,
+                     "width":  615,
+                     "height":  414.1875
+                 },
+        "cards":  [
+                      {
+                          "x":  244,
+                          "y":  591.078125,
+                          "width":  197,
+                          "height":  169.5,
+                          "contentOverflow":  false
+                      },
+                      {
+                          "x":  453,
+                          "y":  591.078125,
+                          "width":  197,
+                          "height":  169.5,
+                          "contentOverflow":  false
+                      },
+                      {
+                          "x":  662,
+                          "y":  591.078125,
+                          "width":  197,
+                          "height":  169.5,
+                          "contentOverflow":  false
+                      }
+                  ],
+        "recent":  {
+                       "x":  244,
+                       "y":  813.578125,
+                       "width":  615,
+                       "height":  170
+                   },
+        "textOverflow":  false
+    }
+]

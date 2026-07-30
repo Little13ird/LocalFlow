@@ -1,4 +1,8 @@
 /* Desktop layout tokens: optimized for the 1440 × 900 default viewport. */
+body:has(.scan-page) {
+  min-width: 0;
+}
+
 .window-drag {
   width: 240px;
 }
@@ -19,6 +23,56 @@
 
 .workspace {
   min-width: 0;
+}
+
+.scan-home-shell {
+  background: var(--lf-bg-page);
+  font-family: var(--lf-font-family);
+}
+
+.scan-home-shell .window-drag,
+.scan-home-shell .sidebar {
+  width: 216px;
+  flex: 0 0 216px;
+}
+
+.scan-home-shell .window-drag .traffic {
+  display: none;
+}
+
+.scan-home-shell .workspace {
+  min-width: 0;
+  overflow-x: hidden;
+  background: var(--lf-bg-page);
+}
+
+.scan-page {
+  width: 100%;
+  min-height: 100%;
+  padding: 40px;
+  background: var(--lf-bg-page);
+  color: var(--lf-text-primary);
+}
+
+.scan-home-shell .scan-page-header {
+  height: 66px;
+  margin: 0 0 20px;
+}
+
+.scan-home-shell .scan-page-header h1 {
+  margin: 0;
+  color: var(--lf-text-primary);
+  font-size: 30px;
+  line-height: 38px;
+  font-weight: var(--weight-bold);
+  letter-spacing: -.025em;
+}
+
+.scan-home-shell .scan-page-header p {
+  margin: 6px 0 0;
+  color: var(--lf-text-secondary);
+  font-size: var(--text-body);
+  line-height: 22px;
 }
 
 .page {

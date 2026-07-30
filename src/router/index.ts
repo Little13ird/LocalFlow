@@ -9,6 +9,11 @@ export default createRouter({
     { path: '/duplicates', component: () => import('../views/Duplicates.vue') },
     { path: '/assistant', component: () => import('../views/Assistant.vue') },
     { path: '/activity', component: () => import('../views/Activity.vue') },
+    {
+      path: '/activity/:taskId',
+      name: 'history-detail',
+      component: () => import('../views/HistoryDetail.vue')
+    },
     { path: '/settings', component: () => import('../views/Settings.vue') },
   ],
 })

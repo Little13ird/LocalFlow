@@ -1,13 +1,24 @@
 import { defineStore } from 'pinia'
 
+let toastTimer: number | undefined
+
 export const useAppStore = defineStore('app', {
   state: () => ({ commandOpen: false, scanning: false, scanProgress: 0, toast: '', sidebarCollapsed: localStorage.getItem('localflow-sidebar-collapsed') === 'true' }),
   actions: {
-    toggleSidebar() {
+    async toggleSidebar() {
+   const systeminfo =   await window.electronAPI.getSystemInfo()
+   console.log('systeminfo',systeminfo)
       this.sidebarCollapsed = !this.sidebarCollapsed
       localStorage.setItem('localflow-sidebar-collapsed', String(this.sidebarCollapsed))
     },
-    notify(message: string) { this.toast = message; window.setTimeout(() => this.toast = '', 2400) },
+    notify(message: string) {
+      this.toast = message
+      if (toastTimer !== undefined) window.clearTimeout(toastTimer)
+      toastTimer = window.setTimeout(() => {
+        this.toast = ''
+        toastTimer = undefined
+      }, 2400)
+    },
     startScan() {
       if (this.scanning) return
       this.scanning = true; this.scanProgress = 8

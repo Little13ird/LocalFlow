@@ -1,7 +1,13 @@
 import { app, BrowserWindow } from 'electron'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
-import { registerFileIPC, registerSystemIPC } from './ipc/system'
+import {  registerSystemIPC } from './ipc/system'
+import {  getPageList, registerCancelScan, registerFileIPC, registerFileScanProgressIPC, registerScanAnalysisIPC, registerScanHistoryIPC, registerSelectFolderIPC } from './ipc/file'
+import { initDatabase } from './services/database/sqlite'
+import { initializeScanTaskMaintenance } from './services/ScanManager'
+import { registerSettingsIPC } from './ipc/settings'
+import { initializeSettings } from './services/settingsService'
+import { shutdownScanWorker } from './services/scanWorkerClient'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -23,9 +29,9 @@ export const RENDERER_DIST = path.join(process.env.APP_ROOT, 'dist')
 
 process.env.VITE_PUBLIC = VITE_DEV_SERVER_URL ? path.join(process.env.APP_ROOT, 'public') : RENDERER_DIST
 
-let win: BrowserWindow | null
+export let win: BrowserWindow | null
 
-function createWindow() {
+async function createWindow() {
   win = new BrowserWindow({
     width: 1440,
     height: 900,
@@ -45,13 +51,12 @@ function createWindow() {
   })
 
   if (VITE_DEV_SERVER_URL) {
-    win.loadURL(VITE_DEV_SERVER_URL)
+    await win.loadURL(VITE_DEV_SERVER_URL)
   } else {
-    // win.loadFile('dist/index.html')
-    win.loadFile(path.join(RENDERER_DIST, 'index.html'))
+    await win.loadFile(path.join(RENDERER_DIST, 'index.html'))
   }
-}
 
+}
 // Quit when all windows are closed, except on macOS. There, it's common
 // for applications and their menu bar to stay active until the user quits
 // explicitly with Cmd + Q.
@@ -62,18 +67,42 @@ app.on('window-all-closed', () => {
   }
 })
 
+app.on('before-quit', () => {
+  void shutdownScanWorker()
+})
+
 app.on('activate', () => {
   // On OS X it's common to re-create a window in the app when the
   // dock icon is clicked and there are no other windows open.
   if (BrowserWindow.getAllWindows().length === 0) {
-    createWindow()
+    void createWindow().catch((error) => {
+      console.error('Failed to recreate the application window:', error)
+    })
   }
 })
+export function setWindow(window: BrowserWindow) {
 
-// app.whenReady().then(createWindow)
-app.whenReady()
-.then(()=>{
- registerSystemIPC()
- registerFileIPC()
- createWindow()
+  win = window
+}
+async function bootstrap() {
+  await app.whenReady()
+  await initializeSettings()
+
+  registerSystemIPC()
+  registerSettingsIPC()
+  registerFileIPC()
+  registerSelectFolderIPC()
+  registerFileScanProgressIPC()
+  registerCancelScan()
+  registerScanAnalysisIPC()
+  registerScanHistoryIPC()
+  initDatabase()
+  initializeScanTaskMaintenance()
+  getPageList()
+  await createWindow()
+}
+
+void bootstrap().catch((error) => {
+  console.error('LocalFlow failed to start:', error)
+  app.quit()
 })

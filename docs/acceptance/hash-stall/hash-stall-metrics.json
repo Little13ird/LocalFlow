@@ -1,0 +1,140 @@
+{
+  "caseId": "SCAN-HASH-STALL-001",
+  "conclusion": "PASS",
+  "taskId": "hash-stall-1785414676663",
+  "fixture": {
+    "path": "D:\\my\\electron-vite-project\\.acceptance-runtime\\hash-stall-1785414676663\\fixture\\hash-cancel-16gb.bin",
+    "logicalBytes": 17179869184,
+    "sparse": true
+  },
+  "cancelDurationMs": 7,
+  "cancelResult": {
+    "success": true,
+    "status": "cancelled",
+    "taskId": "hash-stall-1785414676663",
+    "task": {
+      "taskId": "hash-stall-1785414676663",
+      "progress": 0,
+      "sendCount": 500,
+      "cancel": true,
+      "status": "canceled",
+      "startedAt": 1785414677706,
+      "scannedCount": 1,
+      "folderCount": 1,
+      "totalBytes": 17179869184,
+      "successCount": 1,
+      "errorCount": 0,
+      "files": [],
+      "phase": "finalizing",
+      "heartbeatAt": 1785414678822,
+      "hashedFiles": 0,
+      "hashBytesRead": 484507648,
+      "performance": {
+        "elapsedMs": 1132.15,
+        "readdirMs": 0.97,
+        "statMs": 0.29,
+        "databaseReadMs": 0.13,
+        "databaseWriteMs": 0.23,
+        "hashMs": 1105.18,
+        "ipcMs": 0.03689999999983229,
+        "fileCount": 1,
+        "directoryCount": 1,
+        "filesPerSecond": 0.88,
+        "batchWriteMs": [
+          0.23
+        ],
+        "maxBacklogBatches": 1
+      }
+    },
+    "historyRecord": {
+      "id": "hash-stall-1785414676663",
+      "taskId": "hash-stall-1785414676663",
+      "name": "fixture",
+      "rootPath": "D:\\my\\electron-vite-project\\.acceptance-runtime\\hash-stall-1785414676663\\fixture",
+      "status": "cancelled",
+      "startedAt": 1785414677706,
+      "endedAt": 1785414678929,
+      "durationMs": 1223,
+      "fileCount": 1,
+      "folderCount": 1,
+      "totalBytes": 17179869184,
+      "isPartial": true
+    },
+    "historySaveFailed": false
+  },
+  "classification": null,
+  "heartbeatSamples": 2,
+  "hashProgressSamples": 8,
+  "maxHashBytesRead": 484507648,
+  "detectorChecks": {
+    "heartbeatTimeout": true,
+    "hashStall": true,
+    "progressingHash": true
+  },
+  "runtimeChecks": {
+    "enteredHashPhase": true,
+    "currentFileExposed": true,
+    "fileSizeExposed": true,
+    "hashBytesAdvanced": true,
+    "heartbeatAdvanced": true,
+    "cancelWithinTwoSeconds": true,
+    "cancelledPersisted": true,
+    "noRendererError": true,
+    "sqliteIntegrity": true
+  },
+  "finalState": {
+    "result": {
+      "taskId": "hash-stall-1785414676663",
+      "progress": 0,
+      "sendCount": 500,
+      "cancel": true,
+      "status": "canceled",
+      "startedAt": 1785414677706,
+      "scannedCount": 1,
+      "folderCount": 1,
+      "totalBytes": 17179869184,
+      "successCount": 1,
+      "errorCount": 0,
+      "files": [],
+      "phase": "finalizing",
+      "heartbeatAt": 1785414678822,
+      "hashedFiles": 0,
+      "hashBytesRead": 484507648,
+      "performance": {
+        "elapsedMs": 1132.15,
+        "readdirMs": 0.97,
+        "statMs": 0.29,
+        "databaseReadMs": 0.13,
+        "databaseWriteMs": 0.23,
+        "hashMs": 1105.18,
+        "ipcMs": 0.03689999999983229,
+        "fileCount": 1,
+        "directoryCount": 1,
+        "filesPerSecond": 0.88,
+        "batchWriteMs": [
+          0.23
+        ],
+        "maxBacklogBatches": 1
+      }
+    },
+    "error": null,
+    "detail": {
+      "taskId": "hash-stall-1785414676663",
+      "name": "fixture",
+      "rootPath": "D:\\my\\electron-vite-project\\.acceptance-runtime\\hash-stall-1785414676663\\fixture",
+      "status": "cancelled",
+      "startedAt": 1785414677706,
+      "endedAt": 1785414678929,
+      "durationMs": 1223,
+      "fileCount": 1,
+      "folderCount": 1,
+      "totalBytes": 17179869184,
+      "errorCount": 0,
+      "isPartial": true,
+      "categories": [],
+      "directories": []
+    },
+    "fileCount": 1
+  },
+  "integrity": "ok"
+}

@@ -1,8 +1,7 @@
 import { app } from 'electron'
 
 import type {
-  SystemInfo,
-    FileInfo
+  SystemInfo
 } from '../../shared/types'
 
 
@@ -16,17 +15,12 @@ export function getSystemInfo():SystemInfo{
     electronVersion:
       process.versions.electron,
 
+    appVersion:
+      app.getVersion(),
+
     userPath:
       app.getPath('userData')
 
   }
 
-}
-export function getFileInfo(filePath:string):FileInfo{
-    return {
-        name: filePath.split('/').pop() || '', 
-        path: filePath,
-        size: 0,
-        type: 'unknown' 
-    }
 }

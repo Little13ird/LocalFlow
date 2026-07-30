@@ -9,15 +9,15 @@ import {
 
 
 import {
- getSystemInfo,
-    getFileInfo
+ getSystemInfo
+
 } from '../services/systemService'
 
 
 export function registerSystemIPC(){
 
  ipcMain.handle(
-   
+
    IPC_CHANNELS.GET_SYSTEM_INFO,
 
    ()=>{
@@ -28,13 +28,4 @@ export function registerSystemIPC(){
 
  )
 
-}
-
-export function registerFileIPC(){
-ipcMain.handle(
-    IPC_CHANNELS.GET_FLIE_INFO,
-    (_event, filePath: string) => {
-        return getFileInfo(filePath);
-    }
-)
 }
