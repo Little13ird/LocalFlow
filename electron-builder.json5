@@ -2,6 +2,11 @@
 {
   "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
   "appId": "com.localflow.desktop",
+  "compression": "maximum",
+  "electronLanguages": [
+    "en-US",
+    "zh-CN"
+  ],
   "asar": true,
   "asarUnpack": [
     "**/*.node"
@@ -12,7 +17,17 @@
   },
   "files": [
     "dist",
-    "dist-electron"
+    "dist-electron",
+    "!node_modules/{vue,pinia}/**",
+    "!node_modules/@vue/**",
+    "!node_modules/@babel/**",
+    "!node_modules/@jridgewell/**",
+    "!node_modules/nostics/**",
+    "!node_modules/{csstype,entities,estree-walker,magic-string,nanoid,picocolors,postcss,source-map-js}/**",
+    "!node_modules/better-sqlite3/{deps,src}/**",
+    "!node_modules/better-sqlite3/{binding.gyp,LICENSE,README.md}",
+    "!node_modules/prebuild-install/**",
+    "!node_modules/{base64-js,bl,buffer,chownr,decompress-response,deep-extend,detect-libc,end-of-stream,expand-template,fs-constants,github-from-package,ieee754,inherits,ini,minimist,mkdirp-classic,mimic-response,napi-build-utils,node-abi,once,pump,rc,readable-stream,safe-buffer,semver,simple-concat,simple-get,string_decoder,strip-json-comments,tar-fs,tar-stream,tunnel-agent,util-deprecate,wrappy}/**"
   ],
   "mac": {
     "target": [

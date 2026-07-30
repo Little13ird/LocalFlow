@@ -281,3 +281,13 @@
 - 打包冒烟发现并移除 Vite 模板标题与 favicon，窗口标题改为 LocalFlow；补充发布 description/author。项目仍缺少品牌 `.ico`，安装包暂用 Electron 默认图标。
 - Windows x64 NSIS 安装包生成于 `release/0.1.0/LocalFlow-Windows-0.1.0-Setup.exe`，大小 81,844,716 bytes，SHA-256 为 `3B4823D6B232B4391E5DA5F62E06FD525794908D8AD70C24E5CFE92CA312A3AE`。
 - 解包版冒烟验证窗口标题、首页、Preload 白名单、Electron 30.5.1 与应用版本 0.1.0 正常；better-sqlite3 原生模块已解包。安装包未代码签名，发布前会触发 Windows SmartScreen 风险提示。
+
+## 2026-07-30 · Windows 安装包体积优化
+
+- `electron-builder.json5` 启用 `maximum` 压缩，并通过 `electronLanguages` 仅保留 `en-US` 与 `zh-CN` 两套 Chromium 语言资源。
+- 排除已被 Vite 编译进 Renderer 产物的 Vue、Pinia 及其编译期依赖，避免它们再次作为生产 `node_modules` 写入 ASAR。
+- `better-sqlite3` 只保留运行时代码、`bindings` 和 Electron ABI 对应的原生 `.node` 文件，排除源码、SQLite C 源码和仅安装阶段使用的预编译下载工具。
+- Windows NSIS 安装包由 81,844,716 bytes（78.05 MiB）降至 71,064,425 bytes（67.77 MiB），减少 10,780,291 bytes，约 13.17%。
+- `win-unpacked` 由 294,564,463 bytes 降至 230,419,590 bytes，减少约 21.78%；语言资源由 37.39 MiB 降至 0.87 MiB，`app.asar` 由 25.02 MiB 降至 0.37 MiB。
+- 完整 TypeScript、Renderer、Main、Preload、Worker 与 NSIS 构建通过；解包应用启动 8 秒保持运行，成功创建 SQLite 数据库，原生模块存在且 stderr 为空。
+- 新安装包 SHA-256：`D3E5B1348ACCAECE3CDF1F60353B512F89F34D72740851C850BFC799B8841B46`。
